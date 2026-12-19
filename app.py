@@ -391,12 +391,12 @@ with tab1:
             "得分": [profile["capacity_score"], profile["tolerance_score"], profile["behavioral_score"]],
         })
         st.bar_chart(
-    score_df.set_index("維度")["得分"],
-    height=240,
-    horizontal=True,
-    use_container_width=True,
-)
-st.dataframe(score_df, hide_index=True, use_container_width=True)
+        score_df.set_index("維度")["得分"],
+        height=240,
+        horizontal=True,
+        use_container_width=True,
+    )
+    st.dataframe(score_df, hide_index=True, use_container_width=True)
 
 
         
