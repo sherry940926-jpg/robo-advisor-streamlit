@@ -396,28 +396,7 @@ with tab1:
     use_container_width=True,
 )
 
-        # 保持水平方向（rotation=0），並適度縮小字體確保完整顯示
-        ax_s.tick_params(axis="x", labelsize=10, rotation=0)
-        ax_s.set_ylabel("分數")
-        ax_s.set_ylim(0, max(42, score_df["得分"].max() * 1.18))
 
-        # 在每根長條上方標示具體分數，閱讀更直覺
-        for bar in bars:
-            h = bar.get_height()
-            ax_s.text(
-                bar.get_x() + bar.get_width() / 2,
-                h + 0.8,
-                f"{h:.1f}",
-                ha="center",
-                va="bottom",
-                fontsize=9,
-            )
-
-        ax_s.spines["top"].set_visible(False)
-        ax_s.spines["right"].set_visible(False)
-        ax_s.grid(True, axis="y", alpha=0.3)
-        plt.tight_layout()
-        st.pyplot(fig_s)
         
     with col_b:
         base_report = generate_advisor_report(profile, bl_sol["weights"], tickers_map, bt_threshold)
