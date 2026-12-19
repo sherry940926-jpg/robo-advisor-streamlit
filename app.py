@@ -390,8 +390,11 @@ with tab1:
             "維度": ["財務能力", "風險偏好", "行為穩定度"],
             "得分": [profile["capacity_score"], profile["tolerance_score"], profile["behavioral_score"]],
         })
-        fig_s, ax_s = plt.subplots(figsize=(6.2, 3.2))
-        bars = ax_s.bar(score_df["維度"], score_df["得分"], color="#1f77b4", width=0.45)
+        st.bar_chart(
+    score_df.set_index("維度")["得分"],
+    height=300,
+    use_container_width=True,
+)
 
         # 保持水平方向（rotation=0），並適度縮小字體確保完整顯示
         ax_s.tick_params(axis="x", labelsize=10, rotation=0)
