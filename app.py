@@ -10,6 +10,12 @@ import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
 import yfinance as yf
+from pathlib import Path
+from matplotlib import font_manager
+import matplotlib.pyplot as plt
+
+FONT_PATH = Path(__file__).resolve().parent / "NotoSansTC-VariableFont_wght.ttf"
+zh_font = font_manager.FontProperties(fname=str(FONT_PATH)) if FONT_PATH.exists() else None
 
 BASE_KNOWN_NAMES = {
     "0050.TW": "元大台灣50",
