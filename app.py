@@ -506,7 +506,9 @@ with tab3:
                 + ["MVP 全球最小變異", f"當前投資人 ({profile['investor_type']})"]
             ),
         })
-    ef_layer = (
+    ef_chart_df = ef_df.rename(columns={"vol": "年化波動度", "ret": "年化預期報酬"}).copy()
+
+ef_layer = (
     alt.Chart(ef_chart_df)
     .mark_line(color="#1f77b4", strokeWidth=3)
     .encode(
