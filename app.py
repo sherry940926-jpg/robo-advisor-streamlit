@@ -498,15 +498,22 @@ with tab2:
 with tab3:
     st.subheader("MPT 效率前緣與風險屬性落點")
     ef_df = mpt.efficient_frontier(max_weight=0.60)
-    fig_ef, ax_ef = plt.subplots(figsize=(9, 4.5))
-    ax_ef.plot(ef_df["vol"], ef_df["ret"], "b-", linewidth=2, label="MPT 效率前緣")
-    ax_ef.scatter(mvp["vol"], mvp["ret"], color="green", s=90, zorder=5, label="MVP 全球最小變異")
-    ax_ef.scatter(mvo_sol["vol"], mvo_sol["ret"], color="red", s=110, zorder=6, label=f"當前投資人 ({profile['investor_type']})")
-    ax_ef.set_xlabel("年化波動度")
-    ax_ef.set_ylabel("年化預期報酬")
-    ax_ef.legend()
-    ax_ef.grid(True, alpha=0.3)
-    st.pyplot(fig_ef)
+    plot_df = pd.DataFrame({
+            "年化波動度": list(ef_df["vol"]) + [mvp["vol"], mvo_sol["vol"]],
+            "年化預期報酬": list(ef_df["ret"]) + [mvp["ret"], mvo_sol["ret"]],
+            "類別": (
+                ["MPT 效率前緣"] * len(ef_df)
+                + ["MVP 全球最小變異", f"當前投資人 ({profile['investor_type']})"]
+            ),
+        })
+        st.scatter_chart(
+            plot_df,
+            x="年化波動度",
+            y="年化預期報酬",
+            color="類別",
+            height=400,
+            use_container_width=True,
+        )
 
 # --- Tab 4: 作業 4 BL vs MVO ---
 with tab4:
@@ -534,17 +541,11 @@ with tab4:
             use_container_width=True,
         )
     with col_p:
-        fig_w, ax_w = plt.subplots(figsize=(6, 4))
-        x = np.arange(len(tickers_map))
-        w = 0.35
-        ax_w.bar(x - w/2, comp_df["傳統 MVO 權重"], w, label="傳統 MVO")
-        ax_w.bar(x + w/2, comp_df["Black-Litterman 權重"], w, label="Black-Litterman")
-        ax_w.set_xticks(x)
-        ax_w.set_xticklabels(list(tickers_map.keys()), rotation=20)
-        ax_w.set_ylabel("權重比例")
-        ax_w.legend()
-        ax_w.grid(True, axis="y", alpha=0.3)
-        st.pyplot(fig_w)
+        st.bar_chart(
+            comp_df[["傳統 MVO 權重", "Black-Litterman 權重"]],
+            height=340,
+            use_container_width=True,
+        )
 
 # --- Tab 5: 再平衡、交易成本與波動壓測 ---
 with tab5:
@@ -595,7 +596,7 @@ with tab5:
 
     nav_chart_df = pd.DataFrame({
         "費前淨值 (Gross)": bt_threshold["gross_nav"],
-        "費後淨值 (門檻再平衡 Net)": bt_threshold["net_nav"],
+        "費後淨值 (門檻再平衡Net)": bt_threshold["net_nav"],
         "買進持有 (費後)": bt_buyhold["net_nav"],
     })
     st.line_chart(nav_chart_df)
