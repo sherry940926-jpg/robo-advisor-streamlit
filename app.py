@@ -542,6 +542,7 @@ with tab3:
             tooltip=["類別", "年化波動度", "年化預期報酬"],
         )
     )
+    st.caption(f"MVP: ({mvp['vol']:.2%}, {mvp['ret']:.2%})｜目前配置: ({mvo_sol['vol']:.2%}, {mvo_sol['ret']:.2%})")
     st.altair_chart((line + points).properties(height=380), use_container_width=True)
 
 # --- Tab 4: 作業 4 BL vs MVO ---
