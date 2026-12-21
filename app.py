@@ -513,7 +513,7 @@ ef_chart_df["類別"] = "MPT 效率前緣"
 
 pts_df = pd.DataFrame([
     {"年化波動度": mvp["vol"], "年化預期報酬": mvp["ret"], "類別": "MVP 最小變異"},
-    {"年化波動度": mvo_sol["vol"], "年化預期報酬": mvo_sol["ret"], "類別": f"目前配置 ({profile['investor_type']})"},
+    {"年化波動度": mvo_sol["vol"], "年化預期報酬": mvo_sol["ret"], "類別": f"目前配置({profile['investor_type']})"},
 ])
 
 line = (
