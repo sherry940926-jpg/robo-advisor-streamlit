@@ -506,14 +506,14 @@ with tab3:
                 + ["MVP 全球最小變異", f"當前投資人 ({profile['investor_type']})"]
             ),
         })
-        st.scatter_chart(
-            plot_df,
-            x="年化波動度",
-            y="年化預期報酬",
-            color="類別",
-            height=400,
-            use_container_width=True,
-        )
+                st.scatter_chart(
+                    plot_df,
+                    x="年化波動度",
+                    y="年化預期報酬",
+                    color="類別",
+                    height=400,
+                    use_container_width=True,
+                )
 
 # --- Tab 4: 作業 4 BL vs MVO ---
 with tab4:
