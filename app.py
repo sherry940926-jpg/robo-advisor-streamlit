@@ -506,14 +506,43 @@ with tab3:
                 + ["MVP 全球最小變異", f"當前投資人 ({profile['investor_type']})"]
             ),
         })
-    st.scatter_chart(
-        plot_df,
-        x="年化波動度",
-        y="年化預期報酬",
-        color="類別",
-        height=400,
-        use_container_width=True,
+    import altair as alt
+
+ef_chart_df = ef_df.rename(columns={"vol": "年化波動度", "ret": "年化預期報酬"}).copy()
+ef_chart_df["類別"] = "MPT 效率前緣"
+
+pts_df = pd.DataFrame([
+    {"年化波動度": mvp["vol"], "年化預期報酬": mvp["ret"], "類別": "MVP 最小變異"},
+    {"年化波動度": mvo_sol["vol"], "年化預期報酬": mvo_sol["ret"], "類別": f"目前配置 ({profile['investor_type']})"},
+])
+
+line = (
+    alt.Chart(ef_chart_df)
+    .mark_line(color="#1f77b4", strokeWidth=3)
+    .encode(
+        x=alt.X("年化波動度:Q", scale=alt.Scale(zero=False), title="年化波動度"),
+        y=alt.Y("年化預期報酬:Q", scale=alt.Scale(zero=False), title="年化預期報酬"),
+        tooltip=["年化波動度", "年化預期報酬"],
     )
+)
+points = (
+    alt.Chart(pts_df)
+    .mark_circle(size=140)
+    .encode(
+        x="年化波動度:Q",
+        y="年化預期報酬:Q",
+        color=alt.Color(
+            "類別:N",
+            scale=alt.Scale(
+                domain=["MVP 最小變異", f"目前配置 ({profile['investor_type']})"],
+                range=["#2ca02c", "#d62728"],
+            ),
+            legend=alt.Legend(title="圖例", orient="bottom"),
+        ),
+        tooltip=["類別", "年化波動度", "年化預期報酬"],
+    )
+)
+st.altair_chart((line + points).properties(height=380), use_container_width=True)
 
 # --- Tab 4: 作業 4 BL vs MVO ---
 with tab4:
