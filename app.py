@@ -559,12 +559,27 @@ with tab4:
             use_container_width=True,
         )
     with col_p:
-        st.bar_chart(
-            comp_df[["傳統 MVO 權重", "Black-Litterman 權重"]],
-            height=340,
-            use_container_width=True,
-        )
+        import altair as alt
 
+            w_df = (
+                comp_df[["傳統 MVO 權重", "Black-Litterman 權重"]]
+                .reset_index()
+                .rename(columns={"index": "標的"})
+                .melt(id_vars="標的", var_name="模型", value_name="權重")
+            )
+            chart_w = (
+                alt.Chart(w_df)
+                .mark_bar()
+                .encode(
+                    x=alt.X("標的:N", axis=alt.Axis(labelAngle=0, title=None)),
+                    y=alt.Y("權重:Q", axis=alt.Axis(format=".0%", title="權重")),
+                    color=alt.Color("模型:N", legend=alt.Legend(title=None, orient="bottom")),
+                    xOffset="模型:N",
+                    tooltip=["標的", "模型", alt.Tooltip("權重:Q", format=".1%")],
+                )
+                .properties(height=340)
+            )
+            st.altair_chart(chart_w, use_container_width=True)
 # --- Tab 5: 再平衡、交易成本與波動壓測 ---
 with tab5:
     st.subheader("不同再平衡機制與交易成本績效比較")
